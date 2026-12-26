@@ -1,42 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="392" viewBox="0 0 1000 392" role="img" aria-labelledby="title desc">
-<title id="title">ORBIT: nine completed verification layers</title>
-<desc id="desc">Final SAFE leaf counts per layer; 22,832 at 9 seconds, complete conditional volume coverage; 31 seconds remain unverified.</desc>
-<rect width="1000" height="392" rx="12" fill="#0d1827"/>
-<g font-family="Arial, sans-serif">
-<text x="36" y="38" font-size="14" letter-spacing="2" fill="#9fb2c8">BEGOVIC ORBIT / RESEARCH MILESTONE</text>
-<text x="36" y="85" font-size="36" font-weight="700" fill="#f1f5f9">9 / 40 seconds</text>
-<text x="36" y="112" font-size="16" fill="#9fb2c8">Full initial-set coverage through 9 s · conditional</text>
-<text x="963" y="80" text-anchor="end" font-size="33" font-weight="700" fill="#72dfc5">22,832 SAFE</text>
-<text x="963" y="106" text-anchor="end" font-size="15" fill="#9fb2c8">0 unresolved leaves</text>
-<rect x="36" y="131" width="928" height="12" rx="6" fill="#2d3d50"/>
-<rect x="36" y="131" width="208.8" height="12" rx="6" fill="#72dfc5"/>
-<text x="36" y="178" font-size="14" fill="#9fb2c8">FINAL SAFE LEAVES BY COMPLETED LAYER</text>
-<rect x="42" y="336.93" width="77" height="1.07" rx="3" fill="#51758b"/>
-<text x="80.5" y="327.93" font-size="13" text-anchor="middle" fill="#f1f5f9">163</text>
-<text x="80.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">1 s</text>
-<rect x="145" y="332.28" width="77" height="5.72" rx="3" fill="#51758b"/>
-<text x="183.5" y="323.28" font-size="13" text-anchor="middle" fill="#f1f5f9">870</text>
-<text x="183.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">2 s</text>
-<rect x="248" y="323.40" width="77" height="14.60" rx="3" fill="#51758b"/>
-<text x="286.5" y="314.40" font-size="13" text-anchor="middle" fill="#f1f5f9">2,222</text>
-<text x="286.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">3 s</text>
-<rect x="351" y="316.29" width="77" height="21.71" rx="3" fill="#51758b"/>
-<text x="389.5" y="307.29" font-size="13" text-anchor="middle" fill="#f1f5f9">3,305</text>
-<text x="389.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">4 s</text>
-<rect x="454" y="310.58" width="77" height="27.42" rx="3" fill="#51758b"/>
-<text x="492.5" y="301.58" font-size="13" text-anchor="middle" fill="#f1f5f9">4,173</text>
-<text x="492.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">5 s</text>
-<rect x="557" y="284.63" width="77" height="53.37" rx="3" fill="#51758b"/>
-<text x="595.5" y="275.63" font-size="13" text-anchor="middle" fill="#f1f5f9">8,123</text>
-<text x="595.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">6 s</text>
-<rect x="660" y="251.21" width="77" height="86.79" rx="3" fill="#51758b"/>
-<text x="698.5" y="242.21" font-size="13" text-anchor="middle" fill="#f1f5f9">13,211</text>
-<text x="698.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">7 s</text>
-<rect x="763" y="219.59" width="77" height="118.41" rx="3" fill="#51758b"/>
-<text x="801.5" y="210.59" font-size="13" text-anchor="middle" fill="#f1f5f9">18,024</text>
-<text x="801.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">8 s</text>
-<rect x="866" y="188.00" width="77" height="150.00" rx="3" fill="#72dfc5"/>
-<text x="904.5" y="179.00" font-size="13" text-anchor="middle" fill="#f1f5f9">22,832</text>
-<text x="904.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">9 s</text>
-<text x="963" y="379" text-anchor="end" font-size="12" fill="#9fb2c8">Recorded local results · 26 Dec 2026 · no independent numerical audit</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="460" viewBox="0 0 1100 460" role="img" aria-labelledby="title desc">
+<title id="title">BEGOVIC ORBIT · Conditional coverage through 12 seconds</title>
+<desc id="desc">The full initial set is covered through 12 of 40 seconds under the model assumptions. The 30% figure measures time. Layer 12 has 31,829 SAFE leaves and zero unresolved leaves. Independent numerical proof review is pending.</desc>
+<rect width="1100" height="460" rx="14" fill="#0d1827"/>
+<g font-family="Arial, sans-serif" fill="#f1f5f9">
+<text x="38" y="37" font-size="14" letter-spacing="2" fill="#91aabe">BEGOVIC ORBIT  /  ARCH-COMP DOCKING</text>
+<text x="1062" y="37" font-size="14" text-anchor="end" fill="#91aabe">26 DEC 2026</text>
+<text x="38" y="91" font-size="41" font-weight="700">12 / 40 seconds</text>
+<text x="38" y="121" font-size="19" fill="#72dfc5">30% of the time horizon · conditional</text>
+<text x="1062" y="91" font-size="39" font-weight="700" fill="#72dfc5" text-anchor="end">31,829 SAFE leaves</text>
+<text x="1062" y="121" font-size="18" fill="#bfcede" text-anchor="end">Full initial volume through 12 s · 0 unresolved leaves</text>
+<rect x="38" y="144" width="1024" height="12" rx="6" fill="#30445a"/>
+<rect x="38" y="144" width="307.2" height="12" rx="6" fill="#72dfc5"/>
+<text x="38" y="202" font-size="14" letter-spacing="1.5" fill="#a8bdd0">FINAL SAFE LEAVES BY COMPLETED LAYER</text>
+<rect x="48.0" y="369.268" width="62" height="0.732" rx="2" fill="#628ca7"/>
+<text x="79.0" y="359.27" font-size="16" text-anchor="middle">163</text>
+<text x="79.0" y="393" font-size="15" fill="#bed0df" text-anchor="middle">1 s</text>
+<rect x="133.6" y="366.091" width="62" height="3.909" rx="2" fill="#628ca7"/>
+<text x="164.6" y="356.09" font-size="16" text-anchor="middle">870</text>
+<text x="164.6" y="393" font-size="15" fill="#bed0df" text-anchor="middle">2 s</text>
+<rect x="219.2" y="360.017" width="62" height="9.983" rx="2" fill="#628ca7"/>
+<text x="250.2" y="350.02" font-size="16" text-anchor="middle">2,222</text>
+<text x="250.2" y="393" font-size="15" fill="#bed0df" text-anchor="middle">3 s</text>
+<rect x="304.8" y="355.151" width="62" height="14.849" rx="2" fill="#628ca7"/>
+<text x="335.8" y="345.15" font-size="16" text-anchor="middle">3,305</text>
+<text x="335.8" y="393" font-size="15" fill="#bed0df" text-anchor="middle">4 s</text>
+<rect x="390.4" y="351.252" width="62" height="18.748" rx="2" fill="#628ca7"/>
+<text x="421.4" y="341.25" font-size="16" text-anchor="middle">4,173</text>
+<text x="421.4" y="393" font-size="15" fill="#bed0df" text-anchor="middle">5 s</text>
+<rect x="476.0" y="333.505" width="62" height="36.495" rx="2" fill="#628ca7"/>
+<text x="507.0" y="323.51" font-size="16" text-anchor="middle">8,123</text>
+<text x="507.0" y="393" font-size="15" fill="#bed0df" text-anchor="middle">6 s</text>
+<rect x="561.6" y="310.646" width="62" height="59.354" rx="2" fill="#628ca7"/>
+<text x="592.6" y="300.65" font-size="16" text-anchor="middle">13,211</text>
+<text x="592.6" y="393" font-size="15" fill="#bed0df" text-anchor="middle">7 s</text>
+<rect x="647.2" y="289.023" width="62" height="80.977" rx="2" fill="#628ca7"/>
+<text x="678.2" y="279.02" font-size="16" text-anchor="middle">18,024</text>
+<text x="678.2" y="393" font-size="15" fill="#bed0df" text-anchor="middle">8 s</text>
+<rect x="732.8" y="267.421" width="62" height="102.579" rx="2" fill="#628ca7"/>
+<text x="763.8" y="257.42" font-size="16" text-anchor="middle">22,832</text>
+<text x="763.8" y="393" font-size="15" fill="#bed0df" text-anchor="middle">9 s</text>
+<rect x="818.4" y="250.286" width="62" height="119.714" rx="2" fill="#628ca7"/>
+<text x="849.4" y="240.29" font-size="16" text-anchor="middle">26,646</text>
+<text x="849.4" y="393" font-size="15" fill="#bed0df" text-anchor="middle">10 s</text>
+<rect x="904.0" y="239.068" width="62" height="130.932" rx="2" fill="#628ca7"/>
+<text x="935.0" y="229.07" font-size="16" text-anchor="middle">29,143</text>
+<text x="935.0" y="393" font-size="15" fill="#bed0df" text-anchor="middle">11 s</text>
+<rect x="989.6" y="227.000" width="62" height="143.000" rx="2" fill="#72dfc5"/>
+<text x="1020.6" y="217.00" font-size="16" text-anchor="middle">31,829</text>
+<text x="1020.6" y="393" font-size="15" fill="#bed0df" text-anchor="middle">12 s</text>
+<path d="M38 411 H1062" stroke="#30445a"/>
+<text x="38" y="440" font-size="16" fill="#bfcede">Independent numerical proof review is pending.</text>
+<text x="1062" y="440" font-size="16" fill="#bfcede" text-anchor="end">28 seconds remain unresolved</text>
 </g></svg>

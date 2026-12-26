@@ -1,42 +1,53 @@
 # BEGOVIC ORBIT
 
-**Continuous-time verification of neural-network-controlled dynamical systems**  
-Rust | Interval and affine arithmetic | Reproducible research
+Continuous-time verification of a neural-network controller on the ARCH-COMP spacecraft docking benchmark.
 
-![Layer-by-layer verification results](figures/coverage.svg)
+![Conditional coverage through 12 of 40 seconds and final SAFE leaf counts for each completed layer](figures/coverage.svg)
 
-> Research milestone, 26 December 2026: SAFE_9S_CONDITIONAL. Full coverage of the original initial set for 0-9 seconds of the 40-second ARCH-COMP spacecraft docking benchmark. This is a conditional local research result, not an independent flight-safety certificate.
+**The local checker covered the full initial set over 0–12 seconds** under the fixed model and numerical assumptions. This covers **30% of the 40-second time horizon**. The remaining 28 seconds are unresolved. Independent numerical proof review is still pending.
 
-## Results at a glance
+## Layer 12 results
 
-| Metric | Recorded result |
+| Metric | Local result · 26 December 2026 |
 | :--- | ---: |
-| Exact covered initial volume | 1/1 |
-| Final SAFE leaves | 22,832 |
-| Unresolved leaves | 0 |
-| Ninth-layer leaf x closed time slabs | 456,640 |
-| Ninth-layer evaluations | 27,640 |
-| Adaptive splits | 4,808 |
-| Zero-Replay root evaluations | 18,024 |
-| Full recurrent replay evaluations | 9,616 |
-| Final t=9 s checkpoint files | 577 |
-| Indexed binary64 endpoints | 4,931,712 |
-| Structural/format audit | PASS; 6/6 negative tests |
+| Decision | `SAFE_12S_CONDITIONAL` |
+| Exact fraction of initial volume covered through 12 s | 1/1 |
+| Final SAFE leaves | 31,829 |
+| Unresolved leaves at 12 s | 0 |
+| Final leaves × 20 closed time slabs | 636,580 |
+| Evaluations | 34,515 |
+| Adaptive splits | 2,686 |
+| Zero-Replay root evaluations | 29,143 |
+| Full recurrent replay evaluations | 5,372 |
+| Verified checkpoint files at 12 s | 540 |
+| Indexed binary64 endpoints | 6,875,064 |
+| Structural and strict transition checks | PASS |
+| Deliberately invalid inputs rejected | 14/14 |
 
-A 64-leaf **partial-checkpoint Layer 10 pilot** measured 23.4013 s for full recurrent replay and 2.6382 s for checkpoint reuse: 8.8701x with the decoded cache ready, or 2.7500x including t=9 s cache reading, hashing, parsing and decoding. OS cache was not flushed; the inclusive figure excludes the earlier proof chain. All 64 paired states, masks and scores, 1,280 diagnostic margins and 52 SAFE t=10 s endpoints matched bit for bit. Twelve sampled leaves were UNKNOWN. This is not an independent numerical audit, a full Layer 10 run or a cross-tool performance comparison.
+## Layer 13 pilot
+
+The pilot compared 64 leaves in eight ancestry groups. Reusing the cached state and reconstructing it from the initial region produced bit-identical states, masks, score vectors and 1,280 diagnostic margins. All 59 SAFE endpoints matched. Five leaves remained UNKNOWN. A separate replay of 16 children from eight parents, including all five unresolved parents, returned 16 SAFE results. The pilot does not establish full coverage through 13 seconds.
+
+| Path for the same 64 leaves | Wall time | Speed relative to replay |
+| :--- | ---: | ---: |
+| Full recurrent replay | 4.398 s | 1.00× |
+| Zero-Replay with decoded states ready | 0.381 s | 11.54× |
+| Zero-Replay including the full 12 s cache load | 6.322 s | 0.70× |
+
+For this batch, loading all 31,829 states took 5.941 s and made reuse slower overall. These single-run timings used 16 workers. The load includes reading, hashing, parsing and decoding the 12 s cache. Earlier layers and preflight checks are excluded. The OS cache was not flushed.
 
 ## Approach
 
 - Continuous-time plant enclosure: 20 closed 50 ms slabs per one-second sample-and-hold step, Taylor remainder bounds and outward rounding.
 - Controller bounds: interval propagation, affine tanh enclosures and backward linear relaxations.
-- Recurrent state transfer: 24 generator slots; fold old uncertainty into residuals before recycling four slots with 4 + 4 * (k % 5).
-- Zero-Replay: canonical hexadecimal binary64 checkpoints bound to model and parent hashes; newly split children replay from their own geometry.
-- Exact rational bisection guided by enclosure-derived heuristic scores, not certified gradients.
-- Separate structural auditor: Python Fraction, struct and hashlib; Rust BigRational for exact rational quantities.
+- Recurrent state transfer: 24 generator slots. Fold old uncertainty into residuals before recycling four slots with 4 + 4 * (k % 5).
+- Zero-Replay: canonical hexadecimal binary64 checkpoints bound to model and parent hashes. Newly split children replay from their own geometry.
+- Exact rational bisection guided by enclosure-derived heuristic scores.
+- Separate structural auditor: Python Fraction, struct and hashlib. Rust BigRational for exact rational quantities.
 
 ## Completed layers
 
-| Prefix | SAFE leaves | Layer leaf x slabs | Exact closure |
+| Prefix | SAFE leaves | Leaves × slabs | Exact closure |
 | :--- | ---: | ---: | :--- |
 | 0-1 s | 163 | 3,260 | 1/1 |
 | 0-2 s | 870 | 17,400 | 1/1 |
@@ -47,16 +58,28 @@ A 64-leaf **partial-checkpoint Layer 10 pilot** measured 23.4013 s for full recu
 | 0-7 s | 13,211 | 264,220 | 1/1 |
 | 0-8 s | 18,024 | 360,480 | 1/1 |
 | 0-9 s | 22,832 | 456,640 | 1/1 |
-| 9-10 s | - | - | HOLD |
+| 0-10 s | 26,646 | 532,920 | 1/1 |
+| 0-11 s | 29,143 | 582,860 | 1/1 |
+| 0-12 s | 31,829 | 636,580 | 1/1 |
 
-Each row counts the final partition times its 20 slabs for that layer, not cumulative distinct checks. UNKNOWN is an inconclusive bound, not evidence of a violation.
+Each row multiplies the final leaf count for that layer by 20 closed time slabs. UNKNOWN means the bound was inconclusive.
 
 ## Source and evidence
 
-This is a **source snapshot and evidence summary**, not a self-contained reproduction release. The full raw checkpoint chain, upstream model, and numerical result archives are intentionally not included. The recorded checker and auditor require those inputs, so a clean checkout cannot reproduce the full result. See [reproduction instructions](REPRODUCE.md), [Rust source](src/main.rs), [numerical kernel](src/numeric.rs), [auditor source](structural-audit.py) and [recorded structural audit](evidence/structural-audit.json).
+The [Rust source](src/main.rs), [numerical kernel](src/numeric.rs), [structural auditor](structural-audit.py), [recorded audit](evidence/structural-audit.json) and [reproduction notes](REPRODUCE.md) in this repository belong to the earlier **Layer 9 snapshot**. The updated figures above summarize later local work. The upstream model, raw checkpoints and later runs are absent from this snapshot. A clean checkout cannot reproduce the 12-second result.
 
-Other research: [research-records](https://github.com/begovicy/research-records). Upstream benchmark: [ARCH-COMP 2026](https://github.com/Kiguli/ARCH-COMP2026), pinned commit d55dcc39f6496720adbf8ffdb7ff8c6e04bb8f26. No affiliation with the organizers is claimed.
+Local SHA-256 identifiers for future comparison
+
+| Artifact | Digest |
+| :--- | :--- |
+| Layer 12 checkpoint | `294bc31c12ff9dad94ab55c660edfffbfb242e29cf4f6b17768b0e93804686c6` |
+| Final 12 s state index | `7d93614c562b7ce17be8473cc4d5a96bc84da9d4080a7b71ea09cdb2a2de3a6f` |
+| Layer 13 pilot | `c00edd801e71998aa69ff6e405c25d3ee59b9b1dc8c520b28fa47ba5fc5ceb15` |
 
 ## Scope
 
-Conditional on the fixed model, equations, initial set, sample-and-hold semantics and numerical implementation. No independent full numerical proof review, novelty, official competition result, physical flight certification or complete 40-second proof is claimed. Layer 10 remains HOLD until the final-archive 64-leaf pilot and 16-child replay test pass. Rust dependencies are pinned, not zero. Third-party model assets are not redistributed. Source licensing must be settled before claiming an open-source release.
+The result depends on the benchmark equations, controller, initial set, sample-and-hold semantics and numerical implementation. Structural checks and bit agreement do not independently establish numerical soundness. No official competition result, flight certification, novelty or complete 40-second proof is claimed.
+
+[ARCH-COMP 2026 benchmark at the pinned revision](https://github.com/Kiguli/ARCH-COMP2026/tree/d55dcc39f6496720adbf8ffdb7ff8c6e04bb8f26) · [Other research records](https://github.com/begovicy/research-records)
+
+No affiliation with the organizers is claimed. Third-party model assets are excluded. Source licensing remains unsettled.
