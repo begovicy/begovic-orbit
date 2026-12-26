@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="392" viewBox="0 0 1000 392" role="img" aria-labelledby="title desc">
+<title id="title">ORBIT: nine completed verification layers</title>
+<desc id="desc">Final SAFE leaf counts per layer; 22,832 at 9 seconds, complete conditional volume coverage; 31 seconds remain unverified.</desc>
+<rect width="1000" height="392" rx="12" fill="#0d1827"/>
+<g font-family="Arial, sans-serif">
+<text x="36" y="38" font-size="14" letter-spacing="2" fill="#9fb2c8">BEGOVIC ORBIT / RESEARCH MILESTONE</text>
+<text x="36" y="85" font-size="36" font-weight="700" fill="#f1f5f9">9 / 40 seconds</text>
+<text x="36" y="112" font-size="16" fill="#9fb2c8">Full initial-set coverage through 9 s · conditional</text>
+<text x="963" y="80" text-anchor="end" font-size="33" font-weight="700" fill="#72dfc5">22,832 SAFE</text>
+<text x="963" y="106" text-anchor="end" font-size="15" fill="#9fb2c8">0 unresolved leaves</text>
+<rect x="36" y="131" width="928" height="12" rx="6" fill="#2d3d50"/>
+<rect x="36" y="131" width="208.8" height="12" rx="6" fill="#72dfc5"/>
+<text x="36" y="178" font-size="14" fill="#9fb2c8">FINAL SAFE LEAVES BY COMPLETED LAYER</text>
+<rect x="42" y="336.93" width="77" height="1.07" rx="3" fill="#51758b"/>
+<text x="80.5" y="327.93" font-size="13" text-anchor="middle" fill="#f1f5f9">163</text>
+<text x="80.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">1 s</text>
+<rect x="145" y="332.28" width="77" height="5.72" rx="3" fill="#51758b"/>
+<text x="183.5" y="323.28" font-size="13" text-anchor="middle" fill="#f1f5f9">870</text>
+<text x="183.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">2 s</text>
+<rect x="248" y="323.40" width="77" height="14.60" rx="3" fill="#51758b"/>
+<text x="286.5" y="314.40" font-size="13" text-anchor="middle" fill="#f1f5f9">2,222</text>
+<text x="286.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">3 s</text>
+<rect x="351" y="316.29" width="77" height="21.71" rx="3" fill="#51758b"/>
+<text x="389.5" y="307.29" font-size="13" text-anchor="middle" fill="#f1f5f9">3,305</text>
+<text x="389.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">4 s</text>
+<rect x="454" y="310.58" width="77" height="27.42" rx="3" fill="#51758b"/>
+<text x="492.5" y="301.58" font-size="13" text-anchor="middle" fill="#f1f5f9">4,173</text>
+<text x="492.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">5 s</text>
+<rect x="557" y="284.63" width="77" height="53.37" rx="3" fill="#51758b"/>
+<text x="595.5" y="275.63" font-size="13" text-anchor="middle" fill="#f1f5f9">8,123</text>
+<text x="595.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">6 s</text>
+<rect x="660" y="251.21" width="77" height="86.79" rx="3" fill="#51758b"/>
+<text x="698.5" y="242.21" font-size="13" text-anchor="middle" fill="#f1f5f9">13,211</text>
+<text x="698.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">7 s</text>
+<rect x="763" y="219.59" width="77" height="118.41" rx="3" fill="#51758b"/>
+<text x="801.5" y="210.59" font-size="13" text-anchor="middle" fill="#f1f5f9">18,024</text>
+<text x="801.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">8 s</text>
+<rect x="866" y="188.00" width="77" height="150.00" rx="3" fill="#72dfc5"/>
+<text x="904.5" y="179.00" font-size="13" text-anchor="middle" fill="#f1f5f9">22,832</text>
+<text x="904.5" y="358" text-anchor="middle" font-size="13" fill="#9fb2c8">9 s</text>
+<text x="963" y="379" text-anchor="end" font-size="12" fill="#9fb2c8">Recorded local results · 26 Dec 2026 · no independent numerical audit</text>
+</g></svg>
