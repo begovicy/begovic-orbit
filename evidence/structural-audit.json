@@ -1,0 +1,28 @@
+{
+  "decision": "STRUCTURAL_AND_CACHE_FORMAT_PASS",
+  "counts": {
+    "safe": 22832,
+    "split": 4808
+  },
+  "volumes": {
+    "safe": "1",
+    "pending": "0"
+  },
+  "prior_safe_leaves": 18024,
+  "preserved_records": 27616,
+  "cache_t9_count": 22832,
+  "cache_files": 577,
+  "sources": {
+    "zero_replay": 18024,
+    "full_recurrent_replay": 9616
+  },
+  "negative_tests": {
+    "wrong_model": true,
+    "missing_row": true,
+    "changed_box": true,
+    "wrong_mode": true,
+    "wrong_layer": true,
+    "wrong_source": true
+  },
+  "limitations": "No independent numerical recomputation. NOCA runtime not used."
+}
